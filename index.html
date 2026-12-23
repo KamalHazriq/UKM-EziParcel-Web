@@ -1,60 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/login_style.css">
-    <title>UKM EZP : Log Masuk</title>
-    <script type="module" src="assets/js/login.js" defer></script>
-    <link rel="icon" href="images/favicon.png" type="image/x-icon">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UKM EziParcel</title>
+  <meta name="description" content="Sistem pengurusan bungkusan kampus UKM untuk staf kaunter: rekod bungkusan, janji temu, waktu operasi dan pengumuman.">
+  <meta name="theme-color" content="#0D1282">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <script src="assets/js/versi.js"></script>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/gaya.css">
+  <script type="module" src="assets/js/app.js" onerror="EZP.gagalMuat()"></script>
 </head>
 <body>
-
-
-    <div class="container">
-        <div class="login__content">
-            <img src="images/background.png" alt="background" class="login__img">
-
-            <form action="" class="login__form">
-                <div>
-                    <h1 class="login__title">
-                        <span>Selamat Datang ke</span> <br>
-                         UKM EziParcel
-                    </h1>
-                    <p class="login__description">
-                        Sila Log Masuk untuk teruskan.
-                    </p>
-                </div>
-                
-                <div>
-                    <div class="login__inputs">
-                        <div>
-                            <label for="idpengguna" class="login__label">EMEL PENGGUNA</label>
-                            <input type="email" placeholder="Emel..." required class="login__input" id="idpengguna">
-                        </div>
-
-                        <div>
-                            <label for="input-pass" class="login__label">Password</label>
-
-                            <div class="login__box">
-                                <input type="password" placeholder="Masukkan Kata Laluan" required class="login__input" id="password">
-                                <i class="ri-eye-off-line login__eye" id="inputicon"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="login__buttons">
-                        <button type= submit id=submit class="login__button">Log Masuk</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
+  <div id="app"><div class="memuat" role="status"><span></span>UKM EziParcel</div></div>
+  <noscript><p style="padding:24px">UKM EziParcel memerlukan JavaScript. Hidupkan JavaScript dalam pelayar anda, kemudian muat semula halaman.</p></noscript>
 </body>
 </html>
-

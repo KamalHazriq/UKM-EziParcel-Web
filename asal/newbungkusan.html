@@ -2,25 +2,19 @@
 <html lang="en">
 
 <head>
+    <script src="../assets/js/versi.js" data-halaman="asal"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKM EZP : Laman Utama</title>
+    <title>UKM EZP : Bungkusan</title>
     <!-- ======= Styles ====== -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" href="images/favicon.png" type="image/x-icon">
-    
-    <style>
-
-        
-    </style>
-
 </head>
 
-<body>
+<body> <!-- Initially blur the body -->
     <!-- =============== Navigation ================ -->
     <div class="container">
-
         <div class="navigation">
             <ul>
                 <li id="logo-item">
@@ -71,7 +65,7 @@
                     </a>
                 </li>
             
-                <li id="menu-item-6">
+                <li>
                     <a href="#" id="signOut">
                         <span class="icon">
                             <ion-icon name="log-out-outline"></ion-icon>
@@ -87,87 +81,60 @@
         <div class="main">
             <div class="topbar">
                 <div class="toggle">
-                  <ion-icon name="menu-outline"></ion-icon>
+                    <ion-icon name="menu-outline"></ion-icon>
                 </div>
-              
                 <div class="user">
-                  <div>
-                    <h3 id="nama"> </h3> 
+                    <div>
+                        <h3 id="nama"> </h3> 
                     <h4 id="stafID"style="font-weight: 350;"></h4>
-                  </div>
+                    </div>
                 </div>
-              </div>
-              
-              <div class="header-container">
-                <h1>Laman Utama</h1>
-                
-            </div>
-            
-
-    <!-- ============ DASHBOARD ====== -->
-    <div class="Dashboard">
-        <div class="card" style="background-color: yellow;">
-            <div>
-                <div id="checkin" class="data">0</div>
-                <div class="numbers" style="color:black;">BUNGKUSAN BELUM DIAMBIL</div>
-                
             </div>
 
-            <div class="iconBx">
-                <ion-icon name="cube"></ion-icon>
-            </div>
-        </div>
-    
-        <div class="card" style="background-color: rgba(255, 0, 0, 0.932);">
-            <div>
-                <div id="janjitemu" class="data">0</div>
-                <div class="numbers" style="color:black">JANJI TEMU TERKINI</div>
-                
+            <div class="header-container">
+                <div style="display: flex; align-items: center;">
+                    <button class="back-button" onclick="goBack()">
+                        <ion-icon name="arrow-back-outline"></ion-icon>
+                    </button>
+                    <h1>Tambah Bungkusan</h1>
+                </div>
             </div>
 
-            <div class="iconBx">
-                <ion-icon name="calendar"></ion-icon>
-            </div>
-        </div>
-    
-        <div class="card" style="background-color: rgb(61, 255, 3);">
-            <div>
-                <div id="taken" class="data">0</div>
-                <div class="numbers" style="color:black">BUNGKUSAN DIAMBIL HARI INI</div>
-                
-            </div>
-
-            <div class="iconBx">
-                <ion-icon name="bag-check"></ion-icon>
+            <!-- ======================= Cards ================== -->
+            <div class="cardBox">
+                <div class="card">
+                    <div class="add">
+                        <label for="no_pengesanan">NO PENGESANAN:</label><br>
+                        <input type="text" id="no_pengesanan" placeholder="No Pengesanan..." required><br>
+                        <label for="nama_bungkusan">NAMA BUNGKUSAN:</label><br>
+                        <input type="text" id="nama_bungkusan" placeholder="Nama Bungkusan..." required><br>
+                        <label for="status_bungkusan">STATUS BUNGKUSAN:</label><br>
+                        <select id="status_bungkusan" disabled required>
+                            <option value="Sedia Diambil">Sedia Diambil</option>
+                            <option value="Sila Ambil">Sila Ambil</option>
+                            <option value="Sudah Diambil">Sudah Diambil</option>
+                        </select><br>
+                        <label for="lokasi_bungkusan">LOKASI BUNGKUSAN:</label><br>
+                        <input type="text" id="lokasi_bungkusan" placeholder="Lokasi Bungkusan..." required><br>
+                        <label for="gambar_bungkusan">GAMBAR BUNGKUSAN:</label><br>
+                        <input type="file" id="gambar_bungkusan" accept="image/*" required><br>
+                        <button id="subbtn">Simpan</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="chart-wrapper">
-        
-        <div class="chart-container pie-chart">
-            <canvas id="myChart"></canvas>
-        </div>
-        <div class="chart-container line-chart">
-            <canvas id="lineChart"></canvas>
-        </div>
-    </div>
 
-    
-    
-
-        </div>
-    </div>
-
-    <!-- =========== Scripts =========  -->
-    
-    <script type="module" src="assets/js/main.js"></script>
-
-    <!-- Include Chart.js library from CDN -->
-   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <!-- =========== Scripts ========= -->
+     
+    <script type="module" src="assets/js/newbungkusan.js"></script>
+    <script>
+        function goBack() {
+            window.location.href = "bungkusan.html";
+        }
+    </script>
     <!-- ====== ionicons ======= -->
     <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-    
 </body>
 
 </html>
