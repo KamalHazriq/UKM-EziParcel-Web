@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// Peraturan Firestore untuk UKM EziParcel (web staf + aplikasi mudah alih pelajar).
+// Cara memasangnya: lihat README.md, bahagian "Firebase security rules".
+//
+// Staf    : log masuk, dan ada dokumen staf/{UID} dengan UID akaun itu sebagai ID dokumen.
+// Pelajar : tidak log masuk. Boleh membaca, dan hanya boleh menulis tiga perkara untuk membuat janji temu.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Sesiapa boleh mendaftar akaun Firebase sendiri, jadi log masuk sahaja tidak mencukupi.
+    function staf() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/staf/$(request.auth.uid));
+    }
+
+    function teks(nilai, had) {
+      return nilai is string && nilai.size() > 0 && nilai.size() <= had;
+    }
+
+    // Senarai staf: staf hanya boleh membaca rekod sendiri. Diubah melalui Firebase Console sahaja.
+    match /staf/{uid} {
+      allow read: if staf() && resource.data.emel == request.auth.token.email;
+      allow write: if false;
+    }
+
+    match /bungkusan/{id} {
+      allow read: if true;
+      allow create, delete: if staf();
+      // Pelajar: "Sedia Diambil" kepada "Sila Ambil" sahaja, tiada medan lain.
+      allow update: if staf() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status_bungkusan'])
+        && resource.data.status_bungkusan == 'Sedia Diambil'
+        && request.resource.data.status_bungkusan == 'Sila Ambil');
+    }
+
+    match /janjitemu/{id} {
+      allow read: if true;
+      allow create: if staf() || janjiSah(request.resource.data);
+      allow update, delete: if staf();
+
+      function janjiSah(j) {
+        return j.keys().hasAll(['bungkusanID', 'nama_bungkusan', 'masa_jt', 'wakil_jt', 'created_at'])
+          && j.keys().hasOnly(['bungkusanID', 'nama_bungkusan', 'masa_jt', 'wakil_jt', 'created_at'])
+          && j.bungkusanID is string && j.bungkusanID.matches('^B[0-9]{4,8}$')
+          && teks(j.nama_bungkusan, 200)
+          && teks(j.wakil_jt, 100)
+          && j.masa_jt is string && j.masa_jt.matches('^[0-2][0-9]:[0-5][0-9]$')
+          // Masa datang daripada jam telefon, jadi beri kelonggaran satu hari.
+          && j.created_at is timestamp
+          && j.created_at > request.time - duration.value(1, 'd')
+          && j.created_at < request.time + duration.value(1, 'd');
+      }
+    }
+
+    match /slot_jt/{id} {
+      allow read: if true;
+      allow create, delete: if staf();
+      allow update: if staf() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['slots'])
+        && request.resource.data.slots is list
+        && request.resource.data.slots.size() == resource.data.slots.size()
+        && satuTempat(resource.data.slots, request.resource.data.slots));
+
+      // Tepat satu tempat bertukar daripada "kosong" kepada "diambil"; yang lain mesti kekal.
+      function ambil(lama, baharu, i) {
+        return i < lama.size()
+          && lama[i].status == 'kosong'
+          && baharu[i] == {'status': 'diambil'}
+          // Julat kosong seperti [0:0] ialah ralat dalam bahasa peraturan, jadi hujung senarai disemak dahulu.
+          && (i == 0 || lama[0:i] == baharu[0:i])
+          && (i + 1 == lama.size() || lama[i + 1:lama.size()] == baharu[i + 1:lama.size()]);
+      }
+      // Bahasa peraturan tiada gelung. Had 20 sama dengan had borang Waktu operasi.
+      function satuTempat(l, b) {
+        return ambil(l, b, 0) || ambil(l, b, 1) || ambil(l, b, 2) || ambil(l, b, 3) || ambil(l, b, 4)
+          || ambil(l, b, 5) || ambil(l, b, 6) || ambil(l, b, 7) || ambil(l, b, 8) || ambil(l, b, 9)
+          || ambil(l, b, 10) || ambil(l, b, 11) || ambil(l, b, 12) || ambil(l, b, 13) || ambil(l, b, 14)
+          || ambil(l, b, 15) || ambil(l, b, 16) || ambil(l, b, 17) || ambil(l, b, 18) || ambil(l, b, 19);
+      }
+    }
+
+    match /statusoperasi/{id} {
+      allow read: if true;
+      allow write: if staf();
+    }
+
+    match /pengumuman/{id} {
+      allow read: if true;
+      allow write: if staf();
+    }
+
+    // Koleksi lain tidak disebut di sini, jadi semuanya ditolak.
+  }
+}

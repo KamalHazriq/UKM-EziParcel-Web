@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Gambar bungkusan: sesiapa boleh melihat satu gambar melalui pautannya, staf sahaja boleh memuat naik.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /bungkusan/{id} {
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && firestore.exists(/databases/(default)/documents/staf/$(request.auth.uid))
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.size < 15 * 1024 * 1024;
+    }
+  }
+}

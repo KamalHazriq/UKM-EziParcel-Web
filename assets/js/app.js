@@ -165,7 +165,9 @@ onAuthStateChanged(auth, async (pengguna) => {
     return;
   }
   try {
-    const hasil = await getDocs(query(collection(db, "staf"), where("emel", "==", pengguna.email)));
+    // Peraturan Firestore menolak bacaan ini untuk akaun yang bukan staf, jadi kedua-dua keadaan bermakna sama.
+    const hasil = await getDocs(query(collection(db, "staf"), where("emel", "==", pengguna.email)))
+      .catch((e) => { if (e.code === "permission-denied") return { empty: true }; throw e; });
     if (hasil.empty) {
       mesejLog = t("Akaun {emel} tiada dalam senarai staf. Hubungi pentadbir.", { emel: pengguna.email });
       await signOut(auth);

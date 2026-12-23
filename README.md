@@ -49,6 +49,26 @@ The original files are kept unchanged in [`asal/`](asal/), apart from one line p
           
 Video Demo : https://youtu.be/ov0ujFm-8zQ?si=xZSnP98nCQhCNwIc
 
+### Firebase security rules
+
+The rules are in [`firebase/firestore.rules`](firebase/firestore.rules) and [`firebase/storage.rules`](firebase/storage.rules). They take effect only after you publish them in the [Firebase console](https://console.firebase.google.com/).
+
+| Who | Can do |
+|---|---|
+| Anyone, no log in | Read parcels, slots, appointments, hours and announcements. Book an appointment: take one free place, create the appointment, change the parcel from "Sedia Diambil" to "Sila Ambil" |
+| Staff | Everything above, plus add, change and delete all of these, and upload parcel photos |
+| Nobody, except in the console | Change the staff list |
+
+An account counts as staff only if `staf` has a document whose **ID is that account's UID**. Do this first, or staff will be locked out:
+
+1. **Authentication → Users**: copy the staff member's User UID.
+2. **Firestore → `staf` → Add document**: paste the UID as the document ID, and add `emel`, `nama` and `staf_id` with the same values as the existing document. Repeat for each staff member.
+3. **Firestore → Rules**: replace everything with `firestore.rules`, then Publish.
+4. **Storage → Rules**: replace everything with `storage.rules`, then Publish. Allow it if the console asks to let Storage read Firestore.
+5. Log in on the website and book a test appointment in the mobile app.
+
+To undo, open the Rules history in the console and publish the earlier version again.
+
 ### Run it locally
 
 There is no build step. Serve the folder and open it in a browser:
@@ -66,6 +86,7 @@ Then go to http://localhost:8000/?demo
 | `assets/js/gudang.js` | All reads and writes to Firestore |
 | `assets/js/demo/` | Sample data and the in-browser stand-in for Firebase |
 | `asal/` | Original version |
+| `firebase/` | Security rules for Firestore and Storage |
 
 ### Credits
 
