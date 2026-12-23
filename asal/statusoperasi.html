@@ -2,10 +2,11 @@
 <html lang="en">
 
 <head>
+    <script src="../assets/js/versi.js" data-halaman="asal"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKM EZP : Pengumuman</title>
+    <title>UKM EZP : Status Operasi</title>
     <!-- ======= Styles ====== -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" href="images/favicon.png" type="image/x-icon">
@@ -93,34 +94,45 @@
                 </div>
               </div>
               
-
               <div class="header-container">
-                <h1>Pengumuman</h1>
-              
-                <div class="header-buttons">
-                  <div class="search">
-                    <label>
-                      <input type="text" id="searchInput" placeholder="Cari tajuk...">
-                      <ion-icon name="search-outline"></ion-icon>
-                    </label>
-                  </div>
-              
-                  
-                  <a href="newpengumuman.html"><button>Tambah</button></a>
-                  
-                  
-                </div>
-              </div>
-              
+                <h1>Status Operasi</h1>
+            </div>
             <!-- ======================= Cards ================== -->
-            <div class="cardBox">
+            <div class="cardRow">
+                <div class="card" id="bukaCard" style="background-color: green;">
+                    
+                        <div class="numbers" style="color:white;">BUKA</div>
+                    
+                </div>
+            
+                <div class="card" id="tutupCard" style="background-color: red;">
+                    
+                        <div class="numbers" style="color:white">TUTUP</div>
+                    
+                </div>
+            </div>
+            
+            <div class="so-info">
+                <h2 id="tarikh">TARIKH :</h2>
+                <h3 id="tarikhValue"></h3>
                 
-            </div>        
+                <h2 id="masaOperasi">MASA OPERASI :</h2>
+                <h3 id="masaOperasiValue"></h3>
+                
+                <h2 id="updatedTimestamp">DIKEMAS KINI PADA :</h2>
+                <h3 id="updatedTimestampValue"></h3>
+                <br>
+            <a href="newstatusoperasi.html"><button>KEMAS KINI</button></a>
+            </div>
         </div>
+
+
+       
     </div>
 
     <!-- =========== Scripts =========  -->
-    <script type="module" src="assets/js/pengumuman.js"></script>
+    <script type="module" src="assets/js/statusoperasi.js"></script>
+
     <!-- ====== ionicons ======= -->
     <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
     

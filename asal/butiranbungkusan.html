@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <script src="../assets/js/versi.js" data-halaman="asal"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,14 +15,14 @@
 <body>
     <!-- =============== Navigation ================ -->
     <div class="container">
-
         <div class="navigation">
             <ul>
                 <li id="logo-item">
-                    
-                    <img src="images/logo4.png" alt="LOGO UKM EZIPARCEL" class="icon" style="width:auto; max-height: 150px;">
-                    
-                    
+
+                    <img src="images/logo4.png" alt="LOGO UKM EZIPARCEL" class="icon"
+                        style="width:auto; max-height: 150px;">
+
+
                 </li>
 
                 <li id="menu-item-1">
@@ -64,7 +65,7 @@
                         <span class="title">Pengumuman</span>
                     </a>
                 </li>
-            
+
                 <li>
                     <a href="#" id="signOut">
                         <span class="icon">
@@ -72,7 +73,7 @@
                         </span>
                         <span class="title">Log Keluar</span>
                     </a>
-                    
+
                 </li>
             </ul>
         </div>
@@ -83,59 +84,60 @@
                 <div class="toggle">
                     <ion-icon name="menu-outline"></ion-icon>
                 </div>
-
                 <div class="user">
                     <div>
                         <h3 id="nama"> </h3> 
-                        <h4 id="stafID"style="font-weight: 350;"></h4>
+                    <h4 id="stafID"style="font-weight: 350;"></h4>
                     </div>
                 </div>
             </div>
 
             <div class="header-container">
-                <h1>Senarai Bungkusan</h1>
-
-                <div class="header-buttons">
-                    <div class="search">
-                        <label>
-                            <input type="text" placeholder="Cari Bungkusan..." id="searchInput">
-                            <ion-icon name="search-outline"></ion-icon>
-                        </label>
-                    </div>
-
-                    <a href="newbungkusan.html"><button>Tambah</button></a>
-
-                    <button><</button>
-                    <button>></button>
+                <div style="display: flex; align-items: center;">
+                    <button class="back-button" onclick="goBack()">
+                        <ion-icon name="arrow-back-outline"></ion-icon>
+                    </button>
+                    <h1>Butiran Bungkusan</h1>
                 </div>
             </div>
-            <!-- ================  List ================= -->
-            <div class="details">
-                <div class="recentOrders">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID BUNGKUSAN</th>
-                                <th>NO PENGESANAN</th>
-                                <th>NAMA</th>
-                                <th>STATUS</th>
-                                <th>LOKASI</th>
-                                <th> </th>
-                            </tr>
-                        </thead>
-                        <tbody>
 
-                        </tbody>
-                    </table>
+            <!-- ======================= Cards ================== -->
+            <div class="cardBox">
+                <div class="card">
+                    <div class="detailsContainer">
+                        <div class="details">
+                            <p class="detail-label">NO PENGESANAN:</p>
+                            <p class="detail-value" id="noPengesananValue"></p>
+                            <p class="detail-label">NAMA BUNGKUSAN:</p>
+                            <p class="detail-value" id="namaBungkusanValue"></p>
+                            <p class="detail-label">STATUS BUNGKUSAN:</p>
+                            <p class="detail-value" id="statusValue"></p>
+                            <p class="detail-label">LOKASI BUNGKUSAN:</p>
+                            <p class="detail-value" id="lokasiValue"></p>
+                            <img id="bungkusanImage" class="bungkusan-image" alt="Bungkusan Image">
+                        </div>
+                        <div class="info-right">
+                            <p>ID BUNGKUSAN:  <span id="idBungkusanValue"></span></p>
+                            <p>STAF: <span id="idStafValue"></span></p>
+                            <p>TARIKH DIREKOD: <span id="tarikhValue"></span></p>
+                            <p>MASA DIREKOD: <span id="masaValue"></span></p>
+                        </div>
+                        <button id="kemaskinibutton">KEMAS KINI</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- =========== Scripts =========  -->
-    <script type="module" src="assets/js/bungkusan.js"></script>
-    <!-- ====== ionicons ======= -->
-    <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <!-- =========== Scripts ========= -->
+        <script type="module" src="assets/js/butiranbungkusan.js"></script>
+        <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+        <script>
+            function goBack() {
+                window.location.href = "bungkusan.html";
+            }
+            
+        </script>
 </body>
 
 </html>

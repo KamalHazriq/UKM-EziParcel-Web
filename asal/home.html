@@ -2,14 +2,20 @@
 <html lang="en">
 
 <head>
+    <script src="../assets/js/versi.js" data-halaman="asal"></script>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKM EZP : Status Operasi</title>
+    <title>UKM EZP : Laman Utama</title>
     <!-- ======= Styles ====== -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" href="images/favicon.png" type="image/x-icon">
     
+    <style>
+
+        
+    </style>
+
 </head>
 
 <body>
@@ -66,7 +72,7 @@
                     </a>
                 </li>
             
-                <li>
+                <li id="menu-item-6">
                     <a href="#" id="signOut">
                         <span class="icon">
                             <ion-icon name="log-out-outline"></ion-icon>
@@ -94,43 +100,71 @@
               </div>
               
               <div class="header-container">
-                <h1>Status Operasi</h1>
-            </div>
-            <!-- ======================= Cards ================== -->
-            <div class="cardRow">
-                <div class="card" id="bukaCard" style="background-color: green;">
-                    
-                        <div class="numbers" style="color:white;">BUKA</div>
-                    
-                </div>
-            
-                <div class="card" id="tutupCard" style="background-color: red;">
-                    
-                        <div class="numbers" style="color:white">TUTUP</div>
-                    
-                </div>
+                <h1>Laman Utama</h1>
+                
             </div>
             
-            <div class="so-info">
-                <h2 id="tarikh">TARIKH :</h2>
-                <h3 id="tarikhValue"></h3>
+
+    <!-- ============ DASHBOARD ====== -->
+    <div class="Dashboard">
+        <div class="card" style="background-color: yellow;">
+            <div>
+                <div id="checkin" class="data">0</div>
+                <div class="numbers" style="color:black;">BUNGKUSAN BELUM DIAMBIL</div>
                 
-                <h2 id="masaOperasi">MASA OPERASI :</h2>
-                <h3 id="masaOperasiValue"></h3>
-                
-                <h2 id="updatedTimestamp">DIKEMAS KINI PADA :</h2>
-                <h3 id="updatedTimestampValue"></h3>
-                <br>
-            <a href="newstatusoperasi.html"><button>KEMAS KINI</button></a>
+            </div>
+
+            <div class="iconBx">
+                <ion-icon name="cube"></ion-icon>
             </div>
         </div>
+    
+        <div class="card" style="background-color: rgba(255, 0, 0, 0.932);">
+            <div>
+                <div id="janjitemu" class="data">0</div>
+                <div class="numbers" style="color:black">JANJI TEMU TERKINI</div>
+                
+            </div>
 
+            <div class="iconBx">
+                <ion-icon name="calendar"></ion-icon>
+            </div>
+        </div>
+    
+        <div class="card" style="background-color: rgb(61, 255, 3);">
+            <div>
+                <div id="taken" class="data">0</div>
+                <div class="numbers" style="color:black">BUNGKUSAN DIAMBIL HARI INI</div>
+                
+            </div>
 
-       
+            <div class="iconBx">
+                <ion-icon name="bag-check"></ion-icon>
+            </div>
+        </div>
+    </div>
+    <div class="chart-wrapper">
+        
+        <div class="chart-container pie-chart">
+            <canvas id="myChart"></canvas>
+        </div>
+        <div class="chart-container line-chart">
+            <canvas id="lineChart"></canvas>
+        </div>
+    </div>
+
+    
+    
+
+        </div>
     </div>
 
     <!-- =========== Scripts =========  -->
-    <script type="module" src="assets/js/statusoperasi.js"></script>
+    
+    <script type="module" src="assets/js/main.js"></script>
+
+    <!-- Include Chart.js library from CDN -->
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- ====== ionicons ======= -->
     <script src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
