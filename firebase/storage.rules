@@ -1,12 +1,18 @@
 rules_version = '2';
 
-// Gambar bungkusan: sesiapa boleh melihat satu gambar melalui pautannya, staf sahaja boleh memuat naik.
+// Parcel photos can show names and addresses, and their paths are easy to
+// guess (bungkusan/B0142). Students see a photo through the private link stored
+// with its parcel, which does not need these rules.
 service firebase.storage {
   match /b/{bucket}/o {
     match /bungkusan/{id} {
-      allow get: if true;
-      allow create, update: if request.auth != null
-        && firestore.exists(/databases/(default)/documents/staf/$(request.auth.uid))
+      function staff() {
+        return request.auth != null
+          && firestore.exists(/databases/(default)/documents/staf/$(request.auth.uid));
+      }
+
+      allow get: if staff();
+      allow create, update: if staff()
         && request.resource.contentType.matches('image/.*')
         && request.resource.size < 15 * 1024 * 1024;
     }

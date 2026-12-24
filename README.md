@@ -51,21 +51,27 @@ Video Demo : https://youtu.be/ov0ujFm-8zQ?si=xZSnP98nCQhCNwIc
 
 ### Firebase security rules
 
-The rules are in [`firebase/firestore.rules`](firebase/firestore.rules) and [`firebase/storage.rules`](firebase/storage.rules). They take effect only after you publish them in the [Firebase console](https://console.firebase.google.com/).
+The rules are in [`firebase/firestore.rules`](firebase/firestore.rules) and [`firebase/storage.rules`](firebase/storage.rules). They cover this website and the mobile app together, and take effect only after you publish them in the [Firebase console](https://console.firebase.google.com/).
+
+Both files are exact copies of the ones in the [mobile app repository](https://github.com/KamalHazriq/UKM-EziParcel-Mobile/tree/main/firebase), where they are tested with the real booking code. Change them there first, then copy them here.
 
 | Who | Can do |
 |---|---|
-| Anyone, no log in | Read parcels, slots, appointments, hours and announcements. Book an appointment: take one free place, create the appointment, change the parcel from "Sedia Diambil" to "Sila Ambil" |
-| Staff | Everything above, plus add, change and delete all of these, and upload parcel photos |
+| Anyone | See counter hours, slots and announcements |
+| Anyone with a tracking number | See that parcel and its booking, and book it if it is free |
+| A phone that booked | Change or cancel its own booking |
+| Staff | Everything on this website |
 | Nobody, except in the console | Change the staff list |
 
-An account counts as staff only if `staf` has a document whose **ID is that account's UID**. Do this first, or staff will be locked out:
+Publish them in this order:
 
-1. **Authentication → Users**: copy the staff member's User UID.
-2. **Firestore → `staf` → Add document**: paste the UID as the document ID, and add `emel`, `nama` and `staf_id` with the same values as the existing document. Repeat for each staff member.
-3. **Firestore → Rules**: replace everything with `firestore.rules`, then Publish.
-4. **Storage → Rules**: replace everything with `storage.rules`, then Publish. Allow it if the console asks to let Storage read Firestore.
-5. Log in on the website and book a test appointment in the mobile app.
+1. Use version 2.1.0 or later of the mobile app. Earlier versions, and the original 2024 app, cannot search or book once the rules are on.
+2. **Authentication → Sign-in method**: turn on **Anonymous**. Students still never see a log in. It lets the rules tell which phone made a booking.
+3. **Firestore → `staf`**: an account counts as staff only if `staf` has a document whose **ID is that account's User UID** (from Authentication → Users). Add one for each staff member, with the same `emel`, `nama` and `staf_id` as their existing document. Without it, they are locked out of this website.
+4. After the counter closes, **Firestore → Rules**: replace everything with `firestore.rules`, then Publish.
+5. **Storage → Rules**: replace everything with `storage.rules`, then Publish. Allow it if the console asks to let Storage read Firestore.
+6. Log in on this website and wait a few seconds. With the counter closed, it clears the day's bookings, including those made before the rules. A parcel that still says **Sila Ambil** can be set back by editing it.
+7. The next day, once the hours are posted, book and cancel once in the mobile app.
 
 To undo, open the Rules history in the console and publish the earlier version again.
 
