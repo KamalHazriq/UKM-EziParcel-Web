@@ -93,7 +93,7 @@ const rangka = () => {
   akar.replaceChildren(
     h("a.langkau", { href: "#isi", onclick: (e) => { e.preventDefault(); utamaEl.focus(); } }, t("Terus ke kandungan")),
     h("nav.rel", { "aria-label": t("Menu utama") },
-      h("a.jenama", { href: "#utama" }, h("img", { src: "assets/img/jata.png", alt: "", width: "34", height: "46" }), h("span", "UKM", h("br"), "EziParcel")),
+      h("a.jenama", { href: "#utama", "aria-label": "UKM EziParcel" }, h("img", { src: "assets/img/jata.png", alt: "", width: "34", height: "46" }), h("span", "UKM", h("br"), "EziParcel")),
       h("div.rel-menu", MENU.map(pautanMenu)),
       h("div.rel-kaki", pautanMenu(["tetapan", "Tetapan", "tetapan"]),
         h("div.rel-staf", h("b", data.staf.nama.toUpperCase()), h("span", data.staf.staf_id)))),

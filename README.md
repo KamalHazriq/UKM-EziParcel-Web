@@ -30,6 +30,20 @@ The original files are kept unchanged in [`asal/`](asal/), apart from one line p
 - Malay and English, light and dark theme, and a phone layout
 - Pages open only after a staff log in
 
+### Design rules
+
+Every size on the website comes from the tokens at the top of [`assets/css/gaya.css`](assets/css/gaya.css). Use them instead of typing new values.
+
+| What | Values |
+|---|---|
+| Text | 12 counts and bottom menu, 14 supporting text, 16 body and controls, 20 section titles and IDs, 24 page titles on phones, 32 page titles and key figures |
+| Weight | 400 body, 600 controls and emphasis, 700 titles and IDs, 800 parcel label only |
+| Spacing | 4, 8, 12, 16, 24, 32, 40. Only 2 inside tags and charts, and 64 or 96 for empty space around a page |
+| Corners | 2 markers, 4 tags, 8 buttons, fields and labels, 12 cards |
+| Buttons and fields | 44 high, so they are easy to tap |
+
+The parcel label and the counter hours board are the only text outside the scale. They grow to fill their space so they can be read from a distance.
+
 ### The website for this project has the following modules:
 
 - Log In
